@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon</title>
+</head>
+
+<body>
+    <script>
+        let students = [
+            { id: 1, name: "Nguyễn Văn A", math: 10, literature: 8, english: 9, average: 9 },
+            { id: 2, name: "Trần Văn B", math: 8, literature: 10, english: 6, average: 8 },
+            { id: 3, name: "Lê Thị C", math: 7, literature: 7, english: 7, average: 7 },
+            { id: 4, name: "Trần Thị D", math: 8, literature: 8, english: 8, average: 8 },
+            { id: 5, name: "Hoàng Văn E", math: 9, literature: 8, english: 10, average: 9 }
+        ]
+
+        const readStudents = () => {
+            let read = students.map(s => `ID: ${s.id} | Name: ${s.name} | Math: ${s.math} | Literature: ${s.literature} | English: ${s.english} | Average: ${s.average}\n`);
+            alert(read);
+
+        }
+
+        const addStudent = () => {
+            let addID, haveID, newName, addScoreMath, addScoreLiterature, addScoreEnglish, totalScore;
+            while (true) {
+                addID = +prompt("Nhập ID cần thêm:")
+                haveID = students.some(s => s.id === addID);
+                if (haveID) {
+                    alert("ID đã tồn tại");
+                    continue;
+                }
+                break;
+            }
+            while (true) {
+                newName = prompt("Nhập tên sinh viên cần thêm:");
+                if (newName === null || newName === "") {
+                    alert("Vui lòng khôgn để trống tên sinh viên");
+                    continue;
+                }
+                break;
+            }
+            while (true) {
+                addScoreMath = parseFloat(prompt("Nhập điểm toán mới(0-10):"));
+                if (addScoreMath < 0 || addScoreMath > 10 || isNaN(addScoreMath)) {
+                    alert("Vui lòng nhập trong khoảng 0-10");
+                    continue;
+                }
+                break;
+            }
+            while (true) {
+                addScoreLiterature = parseFloat(prompt("Nhập điểm văn mới(0-10):"));
+                if (addScoreLiterature < 0 || addScoreLiterature > 10 || isNaN(addScoreLiterature)) {
+                    alert("Vui lòng nhập trong khoảng 0-10");
+                    continue;
+                }
+                break;
+            }
+            while (true) {
+                addScoreEnglish = parseFloat(prompt("Nhập điểm anh mới(0-10):"));
+                if (addScoreEnglish < 0 || addScoreEnglish > 10 || isNaN(addScoreEnglish)) {
+                    alert("Vui lòng nhập trong khoảng 0-10");
+                    continue;
+                }
+                break;
+            }
+
+            totalScore = (addScoreMath + addScoreLiterature + addScoreEnglish) / 3;
+            let average = totalScore.toFixed(2);
+
+            let student = {
+                id: addID,
+                name: newName,
+                math: addScoreMath,
+                literature: addScoreLiterature,
+                english: addScoreEnglish,
+                average: average
+            }
+            students.push(student);
+            alert(`Đã thêm sinh viên ${newName} thành công`);
+
+        }
+
+        const deleteStudent = () => {
+            let findID = +prompt("Nhập ID sinh viên cần xóa:");
+            let foundID = students.findIndex(s => s.id === findID);
+            if (foundID === -1) {
+                return alert("Không tìm thấy ID");
+            } else {
+                let comfirm = prompt(`Bạn có chắc chắn muốn xóa sinh viên ${students[foundID].name} không?(yes/no):`).toLowerCase();
+                if (comfirm === "yes") {
+                    alert(`Xóa sinh viên ${students[foundID].name} thành công`);
+                    students.splice(foundID, 1);
+                } else {
+                    alert(`Sinh viên ${students[foundID].name} không bị xóa khỏi danh sách`);
+                }
+            }
+        }
+
+        const updateStudent = () => {
+            let findID = +prompt("Nhập ID sinh viên cần cập nhật:");
+            let foundID = students.find(s => s.id === findID);
+
+            if (foundID) {
+                let newName, newMath, newLiterature, newEnglish, totalScore;
+                while (true) {
+                    newName = prompt("Nhập tên sinh viên cần thêm:");
+                    if (newName === null || newName === "") {
+                        alert("Vui lòng khôgn để trống tên sinh viên");
+                        continue;
+                    }
+                    foundID.name = newName;
+                    break;
+                }
+                while (true) {
+                    newMath = parseFloat(prompt("Nhập điểm toán mới(0-10):"));
+                    if (addScoreMath < 0 || addScoreMath > 10 || isNaN(addScoreMath)) {
+                        alert("Vui lòng nhập trong khoảng 0-10");
+                        continue;
+                    }
+                    foundID.math = newMath;
+                    break;
+                }
+                while (true) {
+                    newLiterature = parseFloat(prompt("Nhập điểm văn mới(0-10):"));
+                    if (addScoreLiterature < 0 || addScoreLiterature > 10 || isNaN(addScoreLiterature)) {
+                        alert("Vui lòng nhập trong khoảng 0-10");
+                        continue;
+                    }
+                    foundID.literature = newLiterature;
+                    break;
+                }
+                while (true) {
+                    newEnglish = parseFloat(prompt("Nhập điểm anh mới(0-10):"));
+                    if (addScoreEnglish < 0 || addScoreEnglish > 10 || isNaN(addScoreEnglish)) {
+                        alert("Vui lòng nhập trong khoảng 0-10");
+                        continue;
+                    }
+                    foundID.english = newEnglish;
+                    break;
+                }
+                totalScore = (newMath + newLiterature + newEnglish) / 3;
+                let average = totalScore.toFixed(2);
+                foundID.average = average;
+            } else {
+                alert("Khôgn tìm thấy ID");
+            }
+        }
+
+        const findStudent = () => {
+            let choose = prompt("Bạn muốn tìm sinh viên theo tên/ID:");
+            if (choose === "ID") {
+                let findID = prompt("Nhập mã ID muốn tìm:");
+                let foundID = students.find(s => s === findID);
+                if (foundID) {
+                    alert(`ID: ${foundID.id} | name: ${foundID.name} | math: ${foundID.math} | literature: ${foundID.literature} | english: ${foundID.english} | average: ${foundID.average}`);
+                } else {
+                    return alert("Không tìm thấy sinh viên có mã này");
+                }
+            }
+        }
+
+        const filterStudent = () => {
+            let score = +prompt("Nhập loại học lực muốn lọc (>8, 6.5-8, <6.5) tương ứng 1/2/3:");
+            if (score === 1) {
+                let top = students.filter(s => s.average > 8).map(s => `ID: ${s.id} | Name: ${s.name} | Math: ${s.math} | Literature: ${s.literature} | English: ${s.english} | Average: ${s.average}\n`);
+                alert(top);
+            } else if (score === 2) {
+                let mid = students.filter(s => s.average > 6.5 && s.average < 8).map(s => `ID: ${s.id} | Name: ${s.name} | Math: ${s.math} | Literature: ${s.literature} | English: ${s.english} | Average: ${s.average}\n`);
+                alert(mid);
+            } else if (score === 3) {
+                let bot = students.filter(s => s.average < 6.5).map(s => `ID: ${s.id} | Name: ${s.name} | Math: ${s.math} | Literature: ${s.literature} | English: ${s.english} | Average: ${s.average}\n`);
+                alert(bot);
+            } else {
+                alert("Lựa chọn khôgn hợp lệ");
+            }
+        }
+
+        let choice;
+        do {
+            choice = +prompt(`Menu
+            1.Khởi tạo sinh viên
+            2.Thêm sinh viên
+            3.Xóa sinh viên
+            4.Sửa sinh viên
+            5.Tìm sinh viên
+            6.Phân loại học lực
+            7.Tính điểm trung bình cả lớp
+            8.Sắp xếp sinh viên theo điểm trung bình
+            9.Tìm kiếm sinh viên theo khoảng điểm
+            10.Thoát
+            Nhập lựa chọn của bạn:
+            `)
+
+            switch (choice) {
+                case 1: {
+                    readStudents();
+                    break;
+                }
+                case 2: {
+                    addStudent();
+                    break;
+                }
+                case 3: {
+                    deleteStudent();
+                    break;
+                }
+                case 4: {
+                    updateStudent();
+                    break;
+                }
+                case 5: {
+                    findStudent();
+                    break;
+                }
+                case 6: {
+                    filterStudent();
+                    break;
+                }
+                case 7: {
+                    break;
+                }
+                case 8: {
+                    break;
+                }
+                case 9: {
+                    break;
+                }
+                case 10: {
+                    break;
+                }
+                default: {
+                    alert("Lựa chọn không hợp lệ");
+                    break;
+                }
+            }
+        } while (choice != 0);
+    </script>
+</body>
+
+</html>
